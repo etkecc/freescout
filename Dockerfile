@@ -8,7 +8,7 @@ FROM alpine:3.25.0 AS build
 
 ARG FREESCOUT_VERSION
 # renovate: datasource=github-releases depName=composer/composer
-ARG COMPOSER_VERSION=2.11.3
+ARG COMPOSER_VERSION=2.11.4
 
 # The alpine `composer` package pulls the DEFAULT php (php85), which lacks our
 # php83 extensions; so php83 is the only interpreter and composer is a pinned phar.
