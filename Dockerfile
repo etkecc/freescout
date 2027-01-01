@@ -130,13 +130,13 @@ RUN set -eux; \
 
 COPY rootfs/ /
 
-RUN chmod +x /entrypoint.sh /usr/local/bin/freescout-env.sh /etc/s6/services/*/run
+RUN chmod +x /entrypoint.sh /usr/local/bin/freescout-env.sh /usr/local/bin/freescout-healthcheck.sh /etc/s6/services/*/run
 
 WORKDIR /var/www/html
 
 USER freescout
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
-  CMD sh -c 'c=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8080/ 2>/dev/null); case "$c" in 000|502|503|504) exit 1;; *) exit 0;; esac'
+  CMD /usr/local/bin/freescout-healthcheck.sh
 
 ENTRYPOINT ["/entrypoint.sh"]
